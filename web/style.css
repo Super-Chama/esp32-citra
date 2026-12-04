@@ -129,6 +129,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 14px;
 }
 .quiet:hover { border-color: var(--ink); }
+.quiet[aria-pressed="true"] { border-color: var(--orange); background: var(--orange); }
+.actions { display: flex; gap: 10px; }
+
+.camera {
+  position: relative;
+  width: 200px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bezel);
+  transform: scaleX(-1);
+}
+.camera video { width: 100%; height: 100%; object-fit: cover; }
+.facebox { position: absolute; border: 2px solid var(--orange); border-radius: 8px; }
+#follow-note { max-width: 260px; }
 
 .controls h2 { margin: 0 0 14px; font-size: 18px; font-weight: 800; }
 .controls h2 + p { margin: -10px 0 14px; color: var(--pebble); font-size: 14px; }
@@ -159,11 +174,66 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .pokes button:hover { background: #3a414d; }
 
-details { border-top: 1.5px solid #d3d8df; padding-top: 14px; color: var(--pebble); font-size: 14px; }
-summary { cursor: pointer; font-weight: 700; }
-#log { max-height: 220px; overflow: auto; margin: 10px 0 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
-#log li { padding: 2px 0; }
-#log time { margin-right: 10px; color: #8b93a0; }
+.console-toggle, .console {
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+.console-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bezel);
+  color: #8ddba5;
+  font: 600 12px/1 var(--mono);
+  opacity: 0.5;
+}
+.console-toggle:hover, .console-toggle:focus-visible { opacity: 1; }
+.console {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: min(42vh, 380px);
+  border-top: 1px solid #2b313b;
+  background: #11141a;
+  color: #c6ccd5;
+  font: 12.5px/1.6 var(--mono);
+  box-shadow: 0 -16px 40px -20px rgba(0, 0, 0, 0.6);
+  animation: rise 0.18s ease-out;
+}
+.console header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 16px;
+  border-bottom: 1px solid #222832;
+  color: #6f7885;
+}
+.console header span { margin-right: auto; letter-spacing: 0.04em; }
+.console header button {
+  padding: 2px 10px;
+  border: 1px solid #2f3642;
+  border-radius: 6px;
+  background: transparent;
+  color: #c6ccd5;
+  font: inherit;
+}
+.console header button:hover { border-color: #6f7885; }
+#log { flex: 1; overflow: auto; margin: 0; padding: 8px 16px 14px; list-style: none; font-variant-numeric: tabular-nums; }
+#log li { white-space: pre-wrap; overflow-wrap: anywhere; }
+#log time { margin-right: 12px; color: #4f5763; }
+#log span { display: inline-block; width: 2ch; color: #4f5763; }
+#log .tx { color: #ffb15c; }
+#log .rx { color: #7fd9a2; }
+#log .warn { color: #e6c35c; }
+#log .err { color: #ff7b72; }
+#log :is(.tx, .rx, .warn, .err) span { color: inherit; }
+body:has(.console:not([hidden])) { padding-bottom: min(42vh, 380px); }
+body:has(.console:not([hidden])) .device { position: static; }
+@keyframes rise { from { transform: translateY(100%); } }
 
 .cube.spin { animation: spin 0.7s ease-in-out; }
 .cube.bounce { animation: bounce 0.6s cubic-bezier(0.3, 0, 0.3, 1); }
@@ -174,6 +244,7 @@ summary { cursor: pointer; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   .cube { animation: none !important; }
   .screen img { transition: none; }
+  .console { animation: none; }
   [data-state="busy"] .dot { animation: none; }
 }
 

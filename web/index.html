@@ -31,7 +31,15 @@
       </div>
     </div>
     <p class="hint">Click the screen to make Citra look there.</p>
-    <button class="quiet" id="free">Look around</button>
+    <div class="actions">
+      <button class="quiet" id="free">Look around</button>
+      <button class="quiet" id="follow" aria-pressed="false">Follow me</button>
+    </div>
+    <div class="camera" id="camera" hidden>
+      <video id="video" muted playsinline></video>
+      <span class="facebox" id="facebox" hidden></span>
+    </div>
+    <p class="hint" id="follow-note" role="status" hidden></p>
   </section>
 
   <section class="controls">
@@ -43,11 +51,17 @@
       <button data-poke="bounce">Bounce</button>
       <button data-poke="nod">Nod</button>
     </div>
-    <details>
-      <summary>Activity</summary>
-      <ol id="log"></ol>
-    </details>
   </section>
 </main>
+
+<button class="console-toggle" id="console-toggle" aria-label="Open the debug console" title="Debug console (`)">&gt;_ console</button>
+<aside class="console" id="console" aria-label="Debug console" hidden>
+  <header>
+    <span>citra console</span>
+    <button id="console-clear">clear</button>
+    <button id="console-close" aria-label="Close the debug console">x</button>
+  </header>
+  <ol id="log"></ol>
+</aside>
 </body>
 </html>

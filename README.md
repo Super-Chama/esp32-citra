@@ -29,6 +29,16 @@ Windows, macOS, ChromeOS or Android. On Linux, turn on
 `chrome://flags/#enable-experimental-web-platform-features` first. Firefox
 and Safari don't support it.
 
+**Follow me** turns on the camera and makes Citra look at the closest face.
+Detection runs in the browser with MediaPipe's face detector, fetched from
+jsDelivr on first use (about 4 MB); the video never leaves the page. Looks go
+out at most four times a second and only when the face moves, so Citra still
+hangs up while you sit still and the next move reconnects (about 2 s). `GAIN`
+in `web/app.js` sets how far the eyes travel.
+
+Press `` ` `` or the console button in the corner for a debug console that
+logs every connect, write, status read and retry with timings.
+
 On the cube, tap the pad to poke Citra (or wake it), hold it for 3 s to put
 it to sleep.
 
