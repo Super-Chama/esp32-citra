@@ -128,12 +128,16 @@ for (const clip of CLIPS) {
   img.alt = "";
   img.loading = "lazy";
   b.append(img, LABELS[clip] || clip[0].toUpperCase() + clip.slice(1));
-  b.onclick = () => { show(clip); send(`play ${clip}`); };
+  b.onclick = () => {
+    if (!device) return $("connect").focus();
+    show(clip);
+    send(`play ${clip}`);
+  };
   $("clips").append(b);
 }
-for (const b of document.querySelectorAll("[data-poke]")) b.onclick = () => poke(b.dataset.poke);
+for (const b of document.querySelectorAll("[data-poke]")) b.onclick = () => (device ? poke(b.dataset.poke) : $("connect").focus());
 $("cube").addEventListener("animationend", (e) => e.currentTarget.classList.remove("spin", "bounce", "nod"));
-$("free").onclick = lookAround;
+$("free").onclick = () => (device ? lookAround() : $("connect").focus());
 $("connect").onclick = connect;
 
 $("screen").addEventListener("click", (e) => {

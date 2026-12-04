@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <esp_heap_caps.h>
@@ -66,7 +67,7 @@ static void command(char* line)
     else if (!strcmp(line, "tap")) rig_tap();
     else if (!strcmp(line, "look")) {
         float x, y;
-        if (sscanf(arg, "%f %f", &x, &y) == 2) rig_look(1, x, y);
+        if (sscanf(arg, "%f %f", &x, &y) == 2 && std::isfinite(x) && std::isfinite(y)) rig_look(1, x, y);
         else rig_look(0, 0, 0);
     } else ok = false;
     if (!ok) {
