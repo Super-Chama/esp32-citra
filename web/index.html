@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citra</title>
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <h1>Citra</h1>
+  <p class="status" id="status" data-state="idle" role="status"><span class="dot"></span><span id="status-text">Not connected</span></p>
+</header>
+
+<main class="stage">
+  <section class="device" aria-label="Citra's screen">
+    <div class="cube" id="cube">
+      <div class="pad"></div>
+      <div class="screen" id="screen" tabindex="0" role="button" aria-label="Make Citra look here. Arrow keys move the gaze.">
+        <img id="face" src="clips/idle.webp" alt="" width="240" height="240">
+        <span class="gaze" id="gaze" hidden></span>
+        <div class="veil" id="veil">
+          <p id="veil-text">Switch Citra on, then connect over Bluetooth.</p>
+          <button class="primary" id="connect">Connect</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Click the screen to make Citra look there.</p>
+    <button class="quiet" id="free">Look around</button>
+  </section>
+
+  <section class="controls">
+    <h2>Play</h2>
+    <div class="clips" id="clips"></div>
+    <h2>Poke</h2>
+    <div class="pokes">
+      <button data-poke="spin">Spin</button>
+      <button data-poke="bounce">Bounce</button>
+      <button data-poke="nod">Nod</button>
+    </div>
+    <details>
+      <summary>Activity</summary>
+      <ol id="log"></ol>
+    </details>
+  </section>
+</main>
+</body>
+</html>
