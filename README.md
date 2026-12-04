@@ -33,7 +33,7 @@ and Safari don't support it.
 Detection runs in the browser with MediaPipe's face detector, fetched from
 jsDelivr on first use (about 4 MB); the video never leaves the page. Looks go
 out at most four times a second and only when the face moves, so Citra still
-hangs up while you sit still and the next move reconnects (about 2 s). `GAIN`
+hangs up while you sit still and the next move reconnects (2 to 3 s). `GAIN`
 in `web/app.js` sets how far the eyes travel.
 
 Press `` ` `` or the console button in the corner for a debug console that

@@ -38,7 +38,7 @@ function log(text, kind = "info") {
   time.textContent = `${d.toTimeString().slice(0, 8)}.${String(d.getMilliseconds()).padStart(3, "0")}`;
   const mark = document.createElement("span");
   mark.textContent = MARKS[kind];
-  li.append(time, mark, text);
+  li.append(time, "  ", mark, " ", text);
   out.append(li);
   while (out.children.length > 500) out.firstChild.remove();
   if (atEnd) out.scrollTop = out.scrollHeight;

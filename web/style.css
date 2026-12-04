@@ -224,8 +224,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .console header button:hover { border-color: #6f7885; }
 #log { flex: 1; overflow: auto; margin: 0; padding: 8px 16px 14px; list-style: none; font-variant-numeric: tabular-nums; }
 #log li { white-space: pre-wrap; overflow-wrap: anywhere; }
-#log time { margin-right: 12px; color: #4f5763; }
-#log span { display: inline-block; width: 2ch; color: #4f5763; }
+#log time, #log span { color: #4f5763; }
 #log .tx { color: #ffb15c; }
 #log .rx { color: #7fd9a2; }
 #log .warn { color: #e6c35c; }
